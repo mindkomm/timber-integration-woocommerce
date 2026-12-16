@@ -143,6 +143,16 @@ What is the difference between `post` and `product` in the example above?
 - `post` is an instance of `Timber\Post`. In the case of this integration, it’s an instance of `Timber\Product`, which extends `Timber\Post`.
 - `product` is an instance of [`WP_Product`](https://docs.woocommerce.com/wc-apidocs/class-WC_Product.html), which is not really a post, but an object that handles all functionalities related to a WooCommerce product. 
 
+Product variations (posts with the post type `product_variation`) use the same class as products. If you want to use your own class for variations, set it with the `timber/post/classmap` filter. Use a priority higher than `10`, so that your filter runs after the one of the integration:
+
+```php
+add_filter( 'timber/post/classmap', function( $classmap ) {
+    $classmap['product_variation'] = MyProductVariation::class;
+
+    return $classmap;
+}, 20 );
+```
+
 ## WooCommerce context
 
 The integration adds some context variables to the global Timber context. When you access the context through `Timber::context()`, you’ll get access to certain variables.
