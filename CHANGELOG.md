@@ -1,5 +1,12 @@
 # Timber Integration for WooCommerce
 
+## [2.0.1](https://github.com/mindkomm/timber-integration-woocommerce/compare/v2.0.0...v2.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* Use `Product` class for product variations ([#55](https://github.com/mindkomm/timber-integration-woocommerce/issues/55)) ([7edc857](https://github.com/mindkomm/timber-integration-woocommerce/commit/7edc8576b0e2dfd2941b92c08ae9008ead1d9f49)), closes [#54](https://github.com/mindkomm/timber-integration-woocommerce/issues/54)
+
 ## [2.0.0](https://github.com/mindkomm/timber-integration-woocommerce/compare/v1.1.0...v2.0.0) (2025-04-28)
 
 
