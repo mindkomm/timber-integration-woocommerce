@@ -22,8 +22,8 @@
     "docs": "https://github.com/mindkomm/timber-integration-woocommerce#documentation"
   },
   "require": {
-    "php": "^8.1",
-    "timber/timber": "^2.2"
+    "php": "^8.3",
+    "timber/timber": "^2.6"
   },
   "autoload": {
     "psr-4": {
