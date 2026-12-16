@@ -1,5 +1,16 @@
 # Timber Integration for WooCommerce
 
+## [3.0.0](https://github.com/mindkomm/timber-integration-woocommerce/compare/v2.0.1...v3.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* Require PHP 8.3 and Timber 2.6
+
+### Features
+
+* Require PHP 8.3 and Timber 2.6 ([b04298d](https://github.com/mindkomm/timber-integration-woocommerce/commit/b04298d684dfe19183ff81207791f54e50a0493f))
+
 ## [2.0.1](https://github.com/mindkomm/timber-integration-woocommerce/compare/v2.0.0...v2.0.1) (2026-12-16)
 
 
