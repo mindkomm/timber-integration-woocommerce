@@ -81,12 +81,15 @@ class WooCommerce {
 	}
 
 	/**
-	 * Set the post class to use for product posts.
+	 * Set the post class to use for product and product variation posts.
+	 *
+	 * @param array $classmap The post class map.
 	 *
 	 * @return array
 	 */
 	public function set_product_class( $classmap ) {
-		$classmap['product'] = Product::class;
+		$classmap['product']           = Product::class;
+		$classmap['product_variation'] = Product::class;
 
 		return $classmap;
 	}

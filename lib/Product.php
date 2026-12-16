@@ -101,6 +101,9 @@ class Product extends Post {
 	/**
 	 * Get a WooCommerce product attribute by slug.
 	 *
+	 * For product variations, this returns an array with the single term that is selected for the
+	 * variation, or `false` if the variation accepts any value for the attribute.
+	 *
 	 * @api
 	 *
 	 * @param string $slug          The name of the attribute to get.
@@ -116,7 +119,7 @@ class Product extends Post {
 		}
 
 		/**
-		 * @var \WC_Product_Attribute|false $attribute
+		 * @var \WC_Product_Attribute|string|false $attribute
 		 */
 		$attribute = false;
 
@@ -129,6 +132,17 @@ class Product extends Post {
 
 		if ( ! $attribute ) {
 			return false;
+		}
+
+		// Variations store the slug of the selected term instead of a WC_Product_Attribute object.
+		if ( is_string( $attribute ) ) {
+			$term = get_term_by( 'slug', $attribute, "pa_{$slug}" );
+
+			if ( ! $term ) {
+				return false;
+			}
+
+			return [ $convert_terms ? Timber::get_term( $term ) : $term ];
 		}
 
 		if ( $attribute->is_taxonomy() ) {
