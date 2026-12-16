@@ -5,18 +5,53 @@ on:
     branches:
       - 1.x
       - 2.x
+  release:
+    types:
+      - published
 
 permissions:
   contents: write
   pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+env:
+  # For releases, `github.ref_name` is the tag instead of the branch.
+  TARGET_BRANCH: ${{ github.event_name == 'release' && '2.x' || github.ref_name }}
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
     steps:
-      - uses: googleapis/release-please-action@v4
+      - name: Create draft release
+        uses: googleapis/release-please-action@v4
         with:
-          target-branch: ${{ github.ref_name }}
+          target-branch: ${{ env.TARGET_BRANCH }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          skip-github-pull-request: true
+
+      # GitHub only creates the Git tag when a draft release is published. Without the tag, Release
+      # Please can’t find the last release and would create a pull request with all past changes.
+      - name: Check for unpublished releases
+        id: drafts
+        run: |
+          drafts=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft) | .tag_name] | join(", ")')
+          echo "tags=$drafts" >> "$GITHUB_OUTPUT"
+
+          if [ -n "$drafts" ]; then
+            echo "::notice::The release pull request will be updated when these draft releases are published: $drafts"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Create or update release pull request
+        if: steps.drafts.outputs.tags == ''
+        uses: googleapis/release-please-action@v4
+        with:
+          target-branch: ${{ env.TARGET_BRANCH }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          skip-github-release: true
