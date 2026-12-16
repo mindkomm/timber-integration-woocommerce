@@ -2,6 +2,8 @@
 .gitignore export-ignore
 CHANGELOG.md export-ignore linguist-documentation
 README.md linguist-documentation
-composer.lock export-ignore linguist-generated
 defaults/ export-ignore linguist-documentation
 docs/ export-ignore linguist-documentation
+.github export-ignore
+phpunit.xml.dist export-ignore
+tests/ export-ignore
