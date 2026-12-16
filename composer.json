@@ -25,9 +25,25 @@
     "php": "^8.3",
     "timber/timber": "^2.6"
   },
+  "require-dev": {
+    "mantle-framework/testkit": "^1.22"
+  },
   "autoload": {
     "psr-4": {
       "Timber\\Integrations\\WooCommerce\\": "lib/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Timber\\Integrations\\WooCommerce\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "config": {
+    "allow-plugins": {
+      "alleyinteractive/composer-wordpress-autoloader": false
     }
   }
 }

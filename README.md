@@ -21,3 +21,14 @@ This integrations makes sense if you need to develop a highly customized WooComm
 - [Images](https://github.com/mindkomm/timber-integration-woocommerce/blob/1.x/docs/images.md)
 - [Examples](https://github.com/mindkomm/timber-integration-woocommerce/blob/1.x/docs/examples.md)
 - [Mini Cart](https://github.com/mindkomm/timber-integration-woocommerce/blob/1.x/docs/mini-cart.md)
+
+## Running the tests
+
+The tests use [Mantle Testkit](https://mantle.alley.com/docs/testing/testkit) with a SQLite database, so you don’t need a database server. You need PHP 8.3 or higher with the `pdo_sqlite` extension.
+
+```bash
+composer install
+composer test
+```
+
+The first run installs the latest versions of WordPress and WooCommerce in the `tmp/` folder. Delete that folder to update them.
